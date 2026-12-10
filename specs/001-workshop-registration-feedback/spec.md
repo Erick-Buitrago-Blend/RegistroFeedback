@@ -8,6 +8,15 @@
 
 **Input**: User description: "será una app de registro y calificación de talleres.Historia 1: El registro será con nombre (email y rol opcionales). Historia 2: la calificación debe ser entre 1 y 5 junto con un pequeño comentario opcional. el feedback será anónimo, no relacionado con el asistente. No habrá login, ni borrado o edición de registros"
 
+## Clarifications
+
+### Session 2026-12-10
+
+- Q: ¿La aplicación gestionará un único taller por instancia o permitirá seleccionar/indicar entre múltiples talleres al registrarse y calificar? → A: Un único taller activo por instancia (sin selector ni campo de taller en los formularios).
+- Q: ¿La interfaz web debe incluir alguna vista de consulta (como lista de asistentes o resumen de calificaciones), o se limitará únicamente a los formularios de envío? → A: Solo formularios de registro y feedback con confirmación inmediata (sin vistas de listado ni resumen).
+- Q: ¿El campo opcional `rol` en el registro de asistente debe ser texto libre o una lista cerrada de opciones predefinidas? → A: Lista cerrada de opciones predefinidas.
+- Q: ¿Qué valores exactos debe permitir la lista cerrada del campo opcional `rol`? → A: `Asistente`, `Ponente`.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Registro de Asistente al Taller (Priority: P1)
@@ -133,8 +142,10 @@ anteriores permanecen intactos tras cada nueva operación.
   de cuenta, contraseña ni verificación de identidad.
 - **FR-002**: El sistema DEBE permitir registrar un asistente solicitando su nombre como
   campo obligatorio (texto no vacío tras eliminar espacios al inicio y al final).
-- **FR-003**: El sistema DEBE ofrecer campos opcionales para correo electrónico y rol en
-  el formulario de registro, permitiendo dejar uno o ambos vacíos.
+- **FR-003**: El sistema DEBE ofrecer un campo opcional de correo electrónico y un campo
+  opcional de rol con lista cerrada de opciones (`Asistente` o `Ponente`), permitiendo
+  dejar uno o ambos sin especificar y rechazando cualquier otro valor no vacío para
+  el rol.
 - **FR-004**: Si el usuario ingresa un correo electrónico opcional, el sistema DEBE
   validar que cumpla con una estructura estándar de dirección de correo electrónico antes
   de aceptar el registro.
@@ -159,12 +170,19 @@ anteriores permanecen intactos tras cada nueva operación.
 - **FR-012**: El sistema DEBE proteger la integridad de los datos almacenados frente a
   caracteres especiales (como comas, comillas o saltos de línea) y entradas maliciosas,
   preservando el contenido sin corromper otros registros.
+- **FR-013**: El sistema DEBE operar para un único taller activo por instancia, sin
+  requerir ni mostrar selector o campo identificador de taller en los formularios de
+  registro o calificación.
+- **FR-014**: El sistema DEBE limitarse a los flujos de envío de registro y feedback con
+  confirmación inmediata, sin exponer vistas de listado, consulta, exportación ni
+  resúmenes de registros o calificaciones en la interfaz de usuario.
 
 ### Key Entities *(include if feature involves data)*
 
 - **Registro de Asistente (AttendeeRegistration)**: Representa la inscripción de una
   persona al taller. Atributos clave: marca temporal de registro, tipo de entrada, nombre
-  obligatorio, correo electrónico opcional y rol opcional. No admite edición ni borrado.
+  obligatorio, correo electrónico opcional y rol opcional (`Asistente`, `Ponente` o
+  vacío). No admite edición ni borrado.
 - **Feedback del Taller (WorkshopFeedback)**: Representa una valoración anónima del
   taller. Atributos clave: marca temporal de envío, tipo de entrada, calificación entera
   entre 1 y 5 y comentario breve opcional. No contiene vínculo ni referencia hacia ningún
@@ -189,16 +207,11 @@ anteriores permanecen intactos tras cada nueva operación.
 
 ## Assumptions
 
-- La aplicación da soporte a un único taller o sesión activa por instancia, por lo que
-  los formularios no requieren seleccionar entre múltiples talleres.
 - Los límites de longitud razonables por defecto son: nombre entre 1 y 120 caracteres,
-  rol opcional hasta 80 caracteres, correo electrónico hasta 254 caracteres y comentario
-  breve opcional hasta 500 caracteres.
+  correo electrónico hasta 254 caracteres y comentario breve opcional hasta 500
+  caracteres.
 - Tanto los registros de asistencia como el feedback anónimo se distinguen por su tipo
   de entrada y marca temporal dentro del almacenamiento único inmutable, manteniendo
   desvinculados los registros de asistentes y las calificaciones.
-- La visualización de listados administrativos, analíticas o paneles de reportes dentro
-  de la interfaz queda fuera del alcance inicial, bastando la confirmación inmediata al
-  enviar cada formulario.
 - El acceso libre implica que no existen roles diferenciados (como administrador vs.
   asistente) dentro de la aplicación.
