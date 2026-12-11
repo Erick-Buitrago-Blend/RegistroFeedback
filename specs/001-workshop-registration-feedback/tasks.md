@@ -27,9 +27,9 @@ description: "Task list for Registro y Calificación de Talleres"
 
 **Purpose**: Inicialización del proyecto Node.js + Express minimalista y estructura de carpetas.
 
-- [ ] T001 Create repository directory structure (`lib/`, `public/`, `tests/`, and `data/.gitkeep`) per `specs/001-workshop-registration-feedback/plan.md`
-- [ ] T002 Create `package.json` (`"type": "module"`, `"start": "node server.js"`, `"test": "node --test"`, single dependency `express`) and `.gitignore` (`node_modules/`, `data/*.csv`) at repository root
-- [ ] T003 Install `express` dependency generating `package-lock.json` via `npm install`
+- [X] T001 Create repository directory structure (`lib/`, `public/`, `tests/`, and `data/.gitkeep`) per `specs/001-workshop-registration-feedback/plan.md`
+- [X] T002 Create `package.json` (`"type": "module"`, `"start": "node server.js"`, `"test": "node --test"`, single dependency `express`) and `.gitignore` (`node_modules/`, `data/*.csv`) at repository root
+- [X] T003 Install `express` dependency generating `package-lock.json` via `npm install`
 
 ---
 
@@ -39,10 +39,10 @@ description: "Task list for Registro y Calificación de Talleres"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T004 [P] Write failing unit/integration tests for CSV header creation, sequential `fs.appendFile`, concurrent write ordering, RFC 4180 escaping, and formula injection neutralization in `tests/csvStore.test.js`
-- [ ] T005 Implement `createCsvStore` with sequential in-memory write queue, `node:fs/promises` `appendFile`, `camelCase` header (`createdAt,entryType,attendeeName,attendeeEmail,attendeeRole,rating,comment`), RFC 4180 escaping, and formula injection protection per `specs/001-workshop-registration-feedback/data-model.md` in `lib/csvStore.js`
-- [ ] T006 [P] Implement `createApp({ dataFilePath })` Express setup (`express.json()`, `express.static('public')`, malformed JSON `400` handler, and port `3000` startup guard) in `server.js`
-- [ ] T007 [P] Create base HTML5 shell in `public/index.html` and responsive Vanilla CSS layout in `public/styles.css` with no frontend frameworks or build step
+- [X] T004 [P] Write failing unit/integration tests for CSV header creation, sequential `fs.appendFile`, concurrent write ordering, RFC 4180 escaping, and formula injection neutralization in `tests/csvStore.test.js`
+- [X] T005 Implement `createCsvStore` with sequential in-memory write queue, `node:fs/promises` `appendFile`, `camelCase` header (`createdAt,entryType,attendeeName,attendeeEmail,attendeeRole,rating,comment`), RFC 4180 escaping, and formula injection protection per `specs/001-workshop-registration-feedback/data-model.md` in `lib/csvStore.js`
+- [X] T006 [P] Implement `createApp({ dataFilePath })` Express setup (`express.json()`, `express.static('public')`, malformed JSON `400` handler, and port `3000` startup guard) in `server.js`
+- [X] T007 [P] Create base HTML5 shell in `public/index.html` and responsive Vanilla CSS layout in `public/styles.css` with no frontend frameworks or build step
 
 **Checkpoint**: Foundation ready (`csvStore` probado en verde, servidor Express base y shell HTML/CSS listos).
 
@@ -58,15 +58,15 @@ description: "Task list for Registro y Calificación de Talleres"
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T008 [P] [US1] Write unit tests for `validateRegistration` covering `AttendeeRegistration.attendeeName`, `AttendeeRegistration.attendeeEmail`, and `AttendeeRegistration.attendeeRole` (`data-model.md`) in `tests/validators.test.js`
-- [ ] T009 [P] [US1] Write HTTP contract tests for `POST /api/registrations` (`201 Created`, `400 Bad Request` `fieldErrors`, and append-only preservation of prior CSV rows) in `tests/server.test.js`
+- [X] T008 [P] [US1] Write unit tests for `validateRegistration` covering `AttendeeRegistration.attendeeName`, `AttendeeRegistration.attendeeEmail`, and `AttendeeRegistration.attendeeRole` (`data-model.md`) in `tests/validators.test.js`
+- [X] T009 [P] [US1] Write HTTP contract tests for `POST /api/registrations` (`201 Created`, `400 Bad Request` `fieldErrors`, and append-only preservation of prior CSV rows) in `tests/server.test.js`
 
 ### Implementation for User Story 1
 
-- [ ] T010 [P] [US1] Implement `validateRegistration` enforcing constraints from `specs/001-workshop-registration-feedback/data-model.md` for `AttendeeRegistration.attendeeName`, `AttendeeRegistration.attendeeEmail`, `AttendeeRegistration.attendeeRole`, `AttendeeRegistration.createdAt`, and `AttendeeRegistration.entryType` in `lib/validators.js`
-- [ ] T011 [US1] Implement `POST /api/registrations` route per `specs/001-workshop-registration-feedback/contracts/http-api.md` calling `validateRegistration` and `csvStore.appendEntry` in `server.js`
-- [ ] T012 [P] [US1] Add accessible `registrationForm` markup (`attendeeName`, `attendeeEmail`, closed `<select>` `attendeeRole` with `Asistente` and `Ponente`) in `public/index.html`
-- [ ] T013 [US1] Implement `registrationForm` fetch submission, inline error rendering, double-submit button disabling, and confirmation reset in `public/app.js`
+- [X] T010 [P] [US1] Implement `validateRegistration` enforcing constraints from `specs/001-workshop-registration-feedback/data-model.md` for `AttendeeRegistration.attendeeName`, `AttendeeRegistration.attendeeEmail`, `AttendeeRegistration.attendeeRole`, `AttendeeRegistration.createdAt`, and `AttendeeRegistration.entryType` in `lib/validators.js`
+- [X] T011 [US1] Implement `POST /api/registrations` route per `specs/001-workshop-registration-feedback/contracts/http-api.md` calling `validateRegistration` and `csvStore.appendEntry` in `server.js`
+- [X] T012 [P] [US1] Add accessible `registrationForm` markup (`attendeeName`, `attendeeEmail`, closed `<select>` `attendeeRole` with `Asistente` and `Ponente`) in `public/index.html`
+- [X] T013 [US1] Implement `registrationForm` fetch submission, inline error rendering, double-submit button disabling, and confirmation reset in `public/app.js`
 
 **Checkpoint**: User Story 1 (MVP) es completamente funcional y verificable de forma independiente.
 
@@ -82,15 +82,15 @@ description: "Task list for Registro y Calificación de Talleres"
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T014 [P] [US2] Write unit tests for `validateFeedback` covering `WorkshopFeedback.rating`, `WorkshopFeedback.comment`, and strict stripping of identity fields (`data-model.md`) in `tests/validators.test.js`
-- [ ] T015 [P] [US2] Write HTTP contract tests for `POST /api/feedback` (`201 Created`, `400 Bad Request` `fieldErrors`, and empty `attendeeName`/`attendeeEmail`/`attendeeRole` columns in CSV) in `tests/server.test.js`
+- [X] T014 [P] [US2] Write unit tests for `validateFeedback` covering `WorkshopFeedback.rating`, `WorkshopFeedback.comment`, and strict stripping of identity fields (`data-model.md`) in `tests/validators.test.js`
+- [X] T015 [P] [US2] Write HTTP contract tests for `POST /api/feedback` (`201 Created`, `400 Bad Request` `fieldErrors`, and empty `attendeeName`/`attendeeEmail`/`attendeeRole` columns in CSV) in `tests/server.test.js`
 
 ### Implementation for User Story 2
 
-- [ ] T016 [P] [US2] Implement `validateFeedback` enforcing constraints from `specs/001-workshop-registration-feedback/data-model.md` for `WorkshopFeedback.rating`, `WorkshopFeedback.comment`, `WorkshopFeedback.createdAt`, and `WorkshopFeedback.entryType` (forcing empty attendee columns) in `lib/validators.js`
-- [ ] T017 [US2] Implement `POST /api/feedback` route per `specs/001-workshop-registration-feedback/contracts/http-api.md` calling `validateFeedback` and `csvStore.appendEntry` in `server.js`
-- [ ] T018 [P] [US2] Add accessible anonymous `feedbackForm` markup (`rating` 1..5 selector, optional `comment` textarea with 500-char counter, and anonymity notice) in `public/index.html`
-- [ ] T019 [US2] Implement `feedbackForm` fetch submission, live character counter, double-submit button disabling, and confirmation reset in `public/app.js`
+- [X] T016 [P] [US2] Implement `validateFeedback` enforcing constraints from `specs/001-workshop-registration-feedback/data-model.md` for `WorkshopFeedback.rating`, `WorkshopFeedback.comment`, `WorkshopFeedback.createdAt`, and `WorkshopFeedback.entryType` (forcing empty attendee columns) in `lib/validators.js`
+- [X] T017 [US2] Implement `POST /api/feedback` route per `specs/001-workshop-registration-feedback/contracts/http-api.md` calling `validateFeedback` and `csvStore.appendEntry` in `server.js`
+- [X] T018 [P] [US2] Add accessible anonymous `feedbackForm` markup (`rating` 1..5 selector, optional `comment` textarea with 500-char counter, and anonymity notice) in `public/index.html`
+- [X] T019 [US2] Implement `feedbackForm` fetch submission, live character counter, double-submit button disabling, and confirmation reset in `public/app.js`
 
 **Checkpoint**: User Stories 1 y 2 funcionan independientemente sobre el mismo CSV único.
 
@@ -106,12 +106,12 @@ description: "Task list for Registro y Calificación de Talleres"
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T020 [P] [US3] Write HTTP integration tests for open access without auth, `404` on forbidden `GET`/`PUT`/`PATCH`/`DELETE` `/api/*` paths, and mixed concurrent `POST /api/registrations` + `POST /api/feedback` preservation in `tests/server.test.js`
+- [X] T020 [P] [US3] Write HTTP integration tests for open access without auth, `404` on forbidden `GET`/`PUT`/`PATCH`/`DELETE` `/api/*` paths, and mixed concurrent `POST /api/registrations` + `POST /api/feedback` preservation in `tests/server.test.js`
 
 ### Implementation for User Story 3
 
-- [ ] T021 [US3] Add explicit `/api/*` fallback handler returning JSON `404` for unsupported/forbidden methods and read paths per `specs/001-workshop-registration-feedback/contracts/http-api.md` in `server.js`
-- [ ] T022 [P] [US3] Refine navigation and independent section switching without login, listing, edit, or delete UI controls in `public/index.html` and `public/app.js`
+- [X] T021 [US3] Add explicit `/api/*` fallback handler returning JSON `404` for unsupported/forbidden methods and read paths per `specs/001-workshop-registration-feedback/contracts/http-api.md` in `server.js`
+- [X] T022 [P] [US3] Refine navigation and independent section switching without login, listing, edit, or delete UI controls in `public/index.html` and `public/app.js`
 
 **Checkpoint**: Todas las historias de usuario (US1, US2, US3) cumplen sus criterios de aceptación e inmutabilidad.
 
@@ -121,8 +121,8 @@ description: "Task list for Registro y Calificación de Talleres"
 
 **Purpose**: Auditoría constitucional (`camelCase`, cero ORMs, cero frameworks frontend) y validación final end-to-end.
 
-- [ ] T023 [P] Audit strict `camelCase` naming across `server.js`, `lib/validators.js`, `lib/csvStore.js`, `public/index.html`, and `public/app.js`
-- [ ] T024 Run full automated suite (`npm test`) and verify end-to-end steps from `specs/001-workshop-registration-feedback/quickstart.md`
+- [X] T023 [P] Audit strict `camelCase` naming across `server.js`, `lib/validators.js`, `lib/csvStore.js`, `public/index.html`, and `public/app.js`
+- [X] T024 Run full automated suite (`npm test`) and verify end-to-end steps from `specs/001-workshop-registration-feedback/quickstart.md`
 
 ---
 

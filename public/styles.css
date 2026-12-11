@@ -1,0 +1,256 @@
+:root {
+  --bgColor: #f5f7fb;
+  --surfaceColor: #ffffff;
+  --textColor: #16202a;
+  --mutedColor: #52606d;
+  --borderColor: #d9e2ec;
+  --primaryColor: #1d4ed8;
+  --primaryHover: #1e40af;
+  --successBg: #ecfdf5;
+  --successText: #065f46;
+  --successBorder: #a7f3d0;
+  --errorBg: #fef2f2;
+  --errorText: #991b1b;
+  --errorBorder: #fecaca;
+  --focusRing: rgba(29, 78, 216, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bgColor);
+  color: var(--textColor);
+  line-height: 1.5;
+}
+
+.pageContainer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.pageHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.pageHeader h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.pageSubtitle {
+  margin: 0;
+  color: var(--mutedColor);
+}
+
+.tabBar {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.tabButton {
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--borderColor);
+  background: var(--surfaceColor);
+  color: var(--textColor);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tabButton.isActive {
+  background: var(--primaryColor);
+  border-color: var(--primaryColor);
+  color: #ffffff;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.card {
+  background: var(--surfaceColor);
+  border: 1px solid var(--borderColor);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.card.isHidden {
+  display: none;
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+  font-size: 1.25rem;
+}
+
+.cardIntro {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  color: var(--mutedColor);
+  font-size: 0.95rem;
+}
+
+.anonymityNotice {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+.formField {
+  margin-bottom: 1rem;
+}
+
+.formField label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.requiredMark {
+  color: var(--errorText);
+}
+
+.formField input,
+.formField select,
+.formField textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--borderColor);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--textColor);
+  background: #ffffff;
+}
+
+.formField input:focus,
+.formField select:focus,
+.formField textarea:focus {
+  outline: none;
+  border-color: var(--primaryColor);
+  box-shadow: 0 0 0 3px var(--focusRing);
+}
+
+.ratingGroup {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.ratingOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.ratingOption input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ratingOption span {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.55rem 0.25rem;
+  border: 1px solid var(--borderColor);
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.ratingOption input:checked + span {
+  background: var(--primaryColor);
+  border-color: var(--primaryColor);
+  color: #ffffff;
+}
+
+.ratingOption input:focus-visible + span {
+  box-shadow: 0 0 0 3px var(--focusRing);
+}
+
+.fieldMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--mutedColor);
+}
+
+.fieldError {
+  margin: 0.3rem 0 0;
+  color: var(--errorText);
+  font-size: 0.85rem;
+  min-height: 1.1em;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--primaryColor);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--primaryHover);
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.statusMessage {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  display: none;
+}
+
+.statusMessage.isSuccess {
+  display: block;
+  background: var(--successBg);
+  color: var(--successText);
+  border: 1px solid var(--successBorder);
+}
+
+.statusMessage.isError {
+  display: block;
+  background: var(--errorBg);
+  color: var(--errorText);
+  border: 1px solid var(--errorBorder);
+}

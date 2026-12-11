@@ -1,0 +1,15 @@
+{
+  "name": "registro-feedback",
+  "version": "1.0.0",
+  "description": "Aplicación minimalista de registro y feedback anónimo para un taller",
+  "type": "module",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

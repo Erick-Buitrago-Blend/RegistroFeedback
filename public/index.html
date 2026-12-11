@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro y Feedback del Taller</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="pageContainer">
+      <header class="pageHeader">
+        <h1>Registro y Feedback del Taller</h1>
+        <p class="pageSubtitle">
+          Acceso abierto sin inicio de sesión. Cada envío se conserva de forma permanente.
+        </p>
+      </header>
+
+      <nav class="tabBar" aria-label="Secciones disponibles">
+        <button
+          type="button"
+          class="tabButton isActive"
+          data-target="allSections"
+          aria-pressed="true"
+        >
+          Ver ambos
+        </button>
+        <button
+          type="button"
+          class="tabButton"
+          data-target="registrationSection"
+          aria-pressed="false"
+        >
+          Registro de Asistente
+        </button>
+        <button
+          type="button"
+          class="tabButton"
+          data-target="feedbackSection"
+          aria-pressed="false"
+        >
+          Calificación Anónima
+        </button>
+      </nav>
+
+      <div class="cardsGrid">
+        <section id="registrationSection" class="card" aria-labelledby="registrationTitle">
+          <h2 id="registrationTitle">Registro de Asistente</h2>
+          <p class="cardIntro">
+            Completa tu nombre para registrar tu asistencia. El correo y el rol son opcionales.
+          </p>
+          <form id="registrationForm" novalidate>
+            <div class="formField">
+              <label for="attendeeName">
+                Nombre completo <span class="requiredMark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="attendeeName"
+                name="attendeeName"
+                type="text"
+                maxlength="120"
+                required
+                autocomplete="name"
+                placeholder="Ej. Ana María Pérez"
+              />
+              <p class="fieldError" id="attendeeNameError" role="alert"></p>
+            </div>
+
+            <div class="formField">
+              <label for="attendeeEmail">Correo electrónico (opcional)</label>
+              <input
+                id="attendeeEmail"
+                name="attendeeEmail"
+                type="email"
+                maxlength="254"
+                autocomplete="email"
+                placeholder="ana@example.com"
+              />
+              <p class="fieldError" id="attendeeEmailError" role="alert"></p>
+            </div>
+
+            <div class="formField">
+              <label for="attendeeRole">Rol en el taller (opcional)</label>
+              <select id="attendeeRole" name="attendeeRole">
+                <option value="">Selecciona un rol (opcional)</option>
+                <option value="Asistente">Asistente</option>
+                <option value="Ponente">Ponente</option>
+              </select>
+              <p class="fieldError" id="attendeeRoleError" role="alert"></p>
+            </div>
+
+            <button type="submit" id="registrationSubmitButton" class="submitButton">
+              Registrar asistencia
+            </button>
+
+            <div id="registrationStatus" class="statusMessage" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section id="feedbackSection" class="card" aria-labelledby="feedbackTitle">
+          <h2 id="feedbackTitle">Feedback del Taller</h2>
+          <p class="cardIntro">
+            Evalúa tu experiencia con una calificación del 1 al 5 y un comentario opcional.
+          </p>
+          <p class="anonymityNotice">
+            Tu feedback es 100% anónimo y no se asocia con tu registro de asistente.
+          </p>
+          <form id="feedbackForm" novalidate>
+            <div class="formField">
+              <label id="ratingLabel">
+                Calificación (1 a 5) <span class="requiredMark" aria-hidden="true">*</span>
+              </label>
+              <fieldset class="ratingGroup" aria-labelledby="ratingLabel">
+                <label class="ratingOption">
+                  <input type="radio" name="rating" value="1" required />
+                  <span>1</span>
+                </label>
+                <label class="ratingOption">
+                  <input type="radio" name="rating" value="2" />
+                  <span>2</span>
+                </label>
+                <label class="ratingOption">
+                  <input type="radio" name="rating" value="3" />
+                  <span>3</span>
+                </label>
+                <label class="ratingOption">
+                  <input type="radio" name="rating" value="4" />
+                  <span>4</span>
+                </label>
+                <label class="ratingOption">
+                  <input type="radio" name="rating" value="5" />
+                  <span>5</span>
+                </label>
+              </fieldset>
+              <p class="fieldError" id="ratingError" role="alert"></p>
+            </div>
+
+            <div class="formField">
+              <label for="comment">Comentario breve (opcional)</label>
+              <textarea
+                id="comment"
+                name="comment"
+                rows="4"
+                maxlength="500"
+                placeholder="¿Qué te pareció el taller? ¿Qué mejorarías?"
+              ></textarea>
+              <div class="fieldMeta">
+                <span>Máximo 500 caracteres</span>
+                <span id="commentCounter">0 / 500</span>
+              </div>
+              <p class="fieldError" id="commentError" role="alert"></p>
+            </div>
+
+            <button type="submit" id="feedbackSubmitButton" class="submitButton">
+              Enviar feedback anónimo
+            </button>
+
+            <div id="feedbackStatus" class="statusMessage" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
