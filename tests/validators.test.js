@@ -12,6 +12,7 @@ test('validateRegistration accepts attendeeName only and sets defaults', () => {
   assert.equal(result.entry.attendeeRole, '');
   assert.equal(result.entry.rating, '');
   assert.equal(result.entry.comment, '');
+  assert.equal(result.entry.nextWorkshopTopic, '');
   assert.ok(Date.parse(result.entry.createdAt));
 });
 
@@ -77,24 +78,27 @@ test('validateFeedback accepts integer rating 1..5 without comment and strips id
   assert.equal(result.entry.entryType, 'feedback');
   assert.equal(result.entry.rating, 5);
   assert.equal(result.entry.comment, '');
+  assert.equal(result.entry.nextWorkshopTopic, '');
   assert.equal(result.entry.attendeeName, '');
   assert.equal(result.entry.attendeeEmail, '');
   assert.equal(result.entry.attendeeRole, '');
   assert.ok(Date.parse(result.entry.createdAt));
 });
 
-test('validateFeedback accepts numeric string integer rating and trims comment up to 500 chars', () => {
+test('validateFeedback accepts numeric string integer rating, comment <= 500, and nextWorkshopTopic <= 200', () => {
   const result = validateFeedback({
     rating: '3',
-    comment: `  ${'x'.repeat(500)}  `
+    comment: `  ${'x'.repeat(500)}  `,
+    nextWorkshopTopic: `  ${'y'.repeat(200)}  `
   });
 
   assert.equal(result.isValid, true);
   assert.equal(result.entry.rating, 3);
   assert.equal(result.entry.comment.length, 500);
+  assert.equal(result.entry.nextWorkshopTopic.length, 200);
 });
 
-test('validateFeedback rejects non-integer, missing, or out-of-range rating and oversized comment', () => {
+test('validateFeedback rejects invalid rating, oversized comment, and invalid or oversized nextWorkshopTopic', () => {
   for (const badRating of [undefined, null, '', 0, 6, -1, 4.5, 'abc']) {
     const result = validateFeedback({ rating: badRating });
     assert.equal(result.isValid, false);
@@ -107,4 +111,18 @@ test('validateFeedback rejects non-integer, missing, or out-of-range rating and 
   });
   assert.equal(longCommentResult.isValid, false);
   assert.ok(longCommentResult.fieldErrors.comment);
+
+  const longTopicResult = validateFeedback({
+    rating: 4,
+    nextWorkshopTopic: 't'.repeat(201)
+  });
+  assert.equal(longTopicResult.isValid, false);
+  assert.ok(longTopicResult.fieldErrors.nextWorkshopTopic);
+
+  const nonStringTopicResult = validateFeedback({
+    rating: 4,
+    nextWorkshopTopic: 12345
+  });
+  assert.equal(nonStringTopicResult.isValid, false);
+  assert.ok(nonStringTopicResult.fieldErrors.nextWorkshopTopic);
 });

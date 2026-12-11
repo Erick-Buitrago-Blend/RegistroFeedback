@@ -73,7 +73,7 @@ Registra la asistencia de una persona en el taller único activo añadiendo una 
 
 ### `POST /api/feedback`
 
-Registra una calificación anónima del taller (`1` a `5`) y comentario breve opcional añadiendo una fila `"feedback"` al archivo CSV único, sin almacenar datos identificativos.
+Registra una calificación anónima del taller (`1` a `5`), comentario breve opcional y tema sugerido opcional para el próximo taller añadiendo una fila `"feedback"` al archivo CSV único, sin almacenar datos identificativos.
 
 - **Headers**: `Content-Type: application/json`
 - **Request Body (`camelCase`)**:
@@ -81,12 +81,14 @@ Registra una calificación anónima del taller (`1` a `5`) y comentario breve op
 ```json
 {
   "rating": 5,
-  "comment": "Muy práctico y claro el taller."
+  "comment": "Muy práctico y claro el taller.",
+  "nextWorkshopTopic": "Arquitectura orientada a eventos con Node.js"
 }
 ```
 
 - `rating`: obligatorio, entero estricto entre `1` y `5` (inclusive).
 - `comment`: opcional (puede omitirse o ser `""`), string con longitud `<= 500` tras `.trim()`.
+- `nextWorkshopTopic`: opcional (puede omitirse o ser `""`), string con longitud `<= 200` tras `.trim()`.
 
 - **Response `201 Created`**:
 
@@ -107,7 +109,8 @@ Registra una calificación anónima del taller (`1` a `5`) y comentario breve op
   "message": "Hay errores de validación en el feedback.",
   "fieldErrors": {
     "rating": "La calificación debe ser un número entero entre 1 y 5.",
-    "comment": "El comentario no puede superar los 500 caracteres."
+    "comment": "El comentario no puede superar los 500 caracteres.",
+    "nextWorkshopTopic": "El tema sugerido no puede superar los 200 caracteres."
   }
 }
 ```
@@ -139,5 +142,5 @@ Registra una calificación anónima del taller (`1` a `5`) y comentario breve op
    - Al enviar: deshabilita botón `submit` durante el `fetch` para evitar doble envío; ante `201`, limpia el formulario y muestra confirmación clara; ante `400`/`500`, conserva los datos ingresados y muestra errores por campo.
 3. **Formulario de Feedback Anónimo (`feedbackForm`)**:
    - Aviso visible indicando que el feedback es 100% anónimo y no se asocia con el registro.
-   - Campos con atributos `name` en `camelCase`: `rating` (selector de puntuación `1` a `5`, obligatorio) y `comment` (`<textarea>` opcional, máximo 500 caracteres con contador de caracteres restante).
+   - Campos con atributos `name` en `camelCase`: `rating` (selector de puntuación `1` a `5`, obligatorio), `comment` (`<textarea>` opcional, máximo 500 caracteres con contador de caracteres) y `nextWorkshopTopic` (campo de texto libre opcional para "¿Qué tema te gustaría en el próximo taller?", máximo 200 caracteres con contador de caracteres).
    - Al enviar: deshabilita botón `submit` durante el `fetch`; ante `201`, limpia el formulario y muestra confirmación; ante `400`/`500`, muestra error claro.

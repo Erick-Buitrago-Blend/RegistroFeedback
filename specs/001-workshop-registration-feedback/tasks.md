@@ -74,9 +74,9 @@ description: "Task list for Registro y Calificación de Talleres"
 
 ## Phase 4: User Story 2 - Calificación y Feedback Anónimo del Taller (Priority: P2)
 
-**Goal**: Permitir que cualquier participante envíe una calificación anónima entera entre `1` y `5` con comentario breve opcional (`<= 500` caracteres), guardando una fila `"feedback"` completamente desvinculada del registro de asistentes.
+**Goal**: Permitir que cualquier participante envíe una calificación anónima entera entre `1` y `5` con comentario breve opcional (`<= 500` caracteres) y respuesta opcional de texto libre a "¿qué tema te gustaría en el próximo taller?" (`<= 200` caracteres), guardando una fila `"feedback"` completamente desvinculada del registro de asistentes.
 
-**Independent Test**: Abrir `/` o invocar `POST /api/feedback` con `rating` `1..5` (con y sin `comment`, incluyendo caracteres especiales y campos extra de identidad que deben descartarse), verificando `201 Created`, fila `"feedback"` con `attendeeName`/`attendeeEmail`/`attendeeRole` vacíos en el CSV único y `400 Bad Request` para calificaciones o comentarios inválidos.
+**Independent Test**: Abrir `/` o invocar `POST /api/feedback` con `rating` `1..5` (con y sin `comment` y `nextWorkshopTopic`, incluyendo caracteres especiales y campos extra de identidad que deben descartarse), verificando `201 Created`, fila `"feedback"` con `attendeeName`/`attendeeEmail`/`attendeeRole` vacíos en el CSV único y `400 Bad Request` para calificaciones, comentarios o temas sugeridos inválidos.
 
 ### Tests for User Story 2
 
@@ -123,6 +123,25 @@ description: "Task list for Registro y Calificación de Talleres"
 
 - [X] T023 [P] Audit strict `camelCase` naming across `server.js`, `lib/validators.js`, `lib/csvStore.js`, `public/index.html`, and `public/app.js`
 - [X] T024 Run full automated suite (`npm test`) and verify end-to-end steps from `specs/001-workshop-registration-feedback/quickstart.md`
+
+---
+
+## Phase 7: Incremental Update - Próximo Tema del Taller (US2)
+
+**Purpose**: Agregar el campo opcional `nextWorkshopTopic` (`<= 200` caracteres, texto libre) para responder "¿qué tema te gustaría en el próximo taller?" en el flujo anónimo de US2 manteniendo el esquema único CSV y la convención `camelCase`.
+
+### Tests for Incremental Update (US2)
+
+- [X] T025 [P] [US2] Update CSV store tests for `nextWorkshopTopic` column in header and row serialization (including RFC 4180 escaping and formula injection neutralization) in `tests/csvStore.test.js`
+- [X] T026 [P] [US2] Update unit tests for `validateRegistration` (empty `nextWorkshopTopic`) and `validateFeedback` (optional trimmed `nextWorkshopTopic <= 200` and rejection above 200 chars / non-string) in `tests/validators.test.js`
+- [X] T027 [P] [US2] Update HTTP contract tests for `POST /api/feedback` accepting and persisting `nextWorkshopTopic` anonymously and returning `400 Bad Request` when `nextWorkshopTopic` is invalid in `tests/server.test.js`
+
+### Implementation for Incremental Update (US2)
+
+- [X] T028 [P] [US2] Add `nextWorkshopTopic` column to `csvColumns` (`createdAt,entryType,attendeeName,attendeeEmail,attendeeRole,rating,comment,nextWorkshopTopic`) in `lib/csvStore.js`
+- [X] T029 [P] [US2] Update `validateRegistration` (`nextWorkshopTopic: ''`) and `validateFeedback` (optional trimmed `nextWorkshopTopic <= 200`) in `lib/validators.js`
+- [X] T030 [P] [US2] Add optional `nextWorkshopTopic` free-text field (`"¿Qué tema te gustaría en el próximo taller? (opcional)"`, `maxlength="200"`, counter `0 / 200`, and error display) to `feedbackForm` in `public/index.html` and `public/app.js`
+- [X] T031 Verify strict `camelCase` naming across updated files and run `npm test` to confirm all tests pass
 
 ---
 

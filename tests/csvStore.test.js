@@ -21,7 +21,8 @@ test('createCsvStore writes camelCase header once and appends rows without overw
     attendeeEmail: 'ana@example.com',
     attendeeRole: 'Asistente',
     rating: '',
-    comment: ''
+    comment: '',
+    nextWorkshopTopic: ''
   });
 
   await store.appendEntry({
@@ -31,17 +32,24 @@ test('createCsvStore writes camelCase header once and appends rows without overw
     attendeeEmail: '',
     attendeeRole: '',
     rating: 5,
-    comment: 'Excelente taller'
+    comment: 'Excelente taller',
+    nextWorkshopTopic: 'Arquitectura hexagonal'
   });
 
   const content = await fs.readFile(filePath, 'utf8');
   const lines = content.trimEnd().split('\n');
 
-  assert.equal(csvHeader, 'createdAt,entryType,attendeeName,attendeeEmail,attendeeRole,rating,comment');
+  assert.equal(
+    csvHeader,
+    'createdAt,entryType,attendeeName,attendeeEmail,attendeeRole,rating,comment,nextWorkshopTopic'
+  );
   assert.equal(lines.length, 3);
   assert.equal(lines[0], csvHeader);
-  assert.equal(lines[1], '2026-12-10T18:00:00.000Z,registration,Ana Pérez,ana@example.com,Asistente,,');
-  assert.equal(lines[2], '2026-12-10T18:05:00.000Z,feedback,,,,5,Excelente taller');
+  assert.equal(lines[1], '2026-12-10T18:00:00.000Z,registration,Ana Pérez,ana@example.com,Asistente,,,');
+  assert.equal(
+    lines[2],
+    '2026-12-10T18:05:00.000Z,feedback,,,,5,Excelente taller,Arquitectura hexagonal'
+  );
 });
 
 test('createCsvStore preserves prior rows across new store instances', async () => {
@@ -87,7 +95,8 @@ test('createCsvStore escapes RFC 4180 special characters and neutralizes formula
     attendeeEmail: '',
     attendeeRole: '',
     rating: 4,
-    comment: '=SUM(A1:A2), "muy bueno"\r\nsegunda línea'
+    comment: '=SUM(A1:A2), "muy bueno"\r\nsegunda línea',
+    nextWorkshopTopic: '@tema, "avanzado"'
   });
 
   await store.appendEntry({
@@ -97,11 +106,13 @@ test('createCsvStore escapes RFC 4180 special characters and neutralizes formula
     attendeeEmail: '',
     attendeeRole: '',
     rating: '',
-    comment: ''
+    comment: '',
+    nextWorkshopTopic: ''
   });
 
   const content = await fs.readFile(filePath, 'utf8');
   assert.ok(content.includes('"\'=SUM(A1:A2), ""muy bueno""\nsegunda línea"'));
+  assert.ok(content.includes('"\'@tema, ""avanzado"""'));
   assert.ok(content.includes("'+cmd|calc"));
 });
 

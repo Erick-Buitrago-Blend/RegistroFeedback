@@ -7,7 +7,7 @@
 Todas las entradas se almacenan en un único archivo CSV UTF-8 (`data/workshopEntries.csv`) en modo estrictamente solo-adición (*append-only* mediante `fs.appendFile`). Si el archivo no existe al momento de la primera escritura, se crea el directorio `data/` (si falta) y se escribe primero la línea de encabezados en `camelCase`:
 
 ```csv
-createdAt,entryType,attendeeName,attendeeEmail,attendeeRole,rating,comment
+createdAt,entryType,attendeeName,attendeeEmail,attendeeRole,rating,comment,nextWorkshopTopic
 ```
 
 ### Columnas del Esquema Único (`camelCase`)
@@ -21,6 +21,7 @@ createdAt,entryType,attendeeName,attendeeEmail,attendeeRole,rating,comment
 | `attendeeRole` | Enum string | Solo `"registration"` | Opcional en registro (`""`, `"Asistente"`, `"Ponente"`). Siempre `""` en `"feedback"`. |
 | `rating` | Integer (1..5) | Solo `"feedback"` | Obligatorio en feedback (entero `1`, `2`, `3`, `4` o `5`). Siempre `""` en `"registration"`. |
 | `comment` | String | Solo `"feedback"` | Opcional en feedback (<=500 caracteres tras `trim()`). Siempre `""` en `"registration"`. |
+| `nextWorkshopTopic` | String | Solo `"feedback"` | Opcional en feedback (<=200 caracteres tras `trim()`). Respuesta libre a "¿qué tema te gustaría en el próximo taller?". Siempre `""` en `"registration"`. |
 
 ## 2. Entidades del Dominio
 
@@ -43,6 +44,7 @@ Representa la inscripción inmutable de un asistente al taller único activo.
   - `entryType`: `"registration"`.
   - `rating`: `""`.
   - `comment`: `""`.
+  - `nextWorkshopTopic`: `""`.
 - **Invariantes**:
   - No existe identificador único que restrinja duplicados: múltiples registros con igual nombre o correo crean nuevas filas al final del archivo.
   - No existen transiciones de estado de edición ni borrado (*append-only* permanente).
@@ -58,6 +60,10 @@ Representa una calificación anónima del taller único activo, completamente de
   - `comment` (`string`, opcional):
     - Si se omite o es `""` tras `.trim()`, se guarda `""`.
     - Si tiene contenido, `length <= 500` caracteres tras `.trim()`.
+  - `nextWorkshopTopic` (`string`, opcional):
+    - Texto libre para responder "¿qué tema te gustaría en el próximo taller?".
+    - Si se omite o es `""` tras `.trim()`, se guarda `""`.
+    - Si tiene contenido, `length <= 200` caracteres tras `.trim()`.
 - **Campos generados por el servidor**:
   - `createdAt`: ISO-8601 UTC.
   - `entryType`: `"feedback"`.
@@ -71,7 +77,7 @@ Representa una calificación anónima del taller único activo, completamente de
 ## 3. Reglas de Serialización e Integridad CSV
 
 1. **Neutralización de fórmulas (CSV Injection)**:
-   - En `attendeeName` y `comment`, si el texto normalizado comienza por `=`, `+`, `-`, `@`, `\t` o `\r`, se antepone `'` antes de escapar la celda.
+   - En `attendeeName`, `comment` y `nextWorkshopTopic`, si el texto normalizado comienza por `=`, `+`, `-`, `@`, `\t` o `\r`, se antepone `'` antes de escapar la celda.
 2. **Escape RFC 4180**:
    - Se normalizan `\r\n` y `\r` a `\n`.
    - Si el valor contiene `,`, `"`, o `\n`, se reemplaza `"` por `""` y se encierra la celda entre `"..."`.

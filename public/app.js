@@ -106,6 +106,20 @@ function setupRegistrationForm() {
 
 setupRegistrationForm();
 
+function setupCharCounter(inputElement, counterElement, maxLength) {
+  function updateCounter() {
+    if (inputElement && counterElement) {
+      counterElement.textContent = `${inputElement.value.length} / ${maxLength}`;
+    }
+  }
+
+  if (inputElement) {
+    inputElement.addEventListener('input', updateCounter);
+  }
+
+  return updateCounter;
+}
+
 function setupFeedbackForm() {
   const feedbackForm = document.getElementById('feedbackForm');
   if (!feedbackForm) {
@@ -114,22 +128,21 @@ function setupFeedbackForm() {
 
   const submitButton = document.getElementById('feedbackSubmitButton');
   const statusElement = document.getElementById('feedbackStatus');
-  const commentInput = document.getElementById('comment');
-  const commentCounter = document.getElementById('commentCounter');
+  const updateCommentCounter = setupCharCounter(
+    document.getElementById('comment'),
+    document.getElementById('commentCounter'),
+    500
+  );
+  const updateNextTopicCounter = setupCharCounter(
+    document.getElementById('nextWorkshopTopic'),
+    document.getElementById('nextWorkshopTopicCounter'),
+    200
+  );
   const errorElements = {
     rating: document.getElementById('ratingError'),
-    comment: document.getElementById('commentError')
+    comment: document.getElementById('commentError'),
+    nextWorkshopTopic: document.getElementById('nextWorkshopTopicError')
   };
-
-  function updateCounter() {
-    if (commentInput && commentCounter) {
-      commentCounter.textContent = `${commentInput.value.length} / 500`;
-    }
-  }
-
-  if (commentInput) {
-    commentInput.addEventListener('input', updateCounter);
-  }
 
   feedbackForm.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -140,6 +153,7 @@ function setupFeedbackForm() {
     const rawRating = formData.get('rating');
     const rating = rawRating === null ? NaN : Number(rawRating);
     const comment = String(formData.get('comment') || '').trim();
+    const nextWorkshopTopic = String(formData.get('nextWorkshopTopic') || '').trim();
 
     const localErrors = {};
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
@@ -147,6 +161,9 @@ function setupFeedbackForm() {
     }
     if (comment.length > 500) {
       localErrors.comment = 'El comentario no puede superar los 500 caracteres.';
+    }
+    if (nextWorkshopTopic.length > 200) {
+      localErrors.nextWorkshopTopic = 'El tema sugerido no puede superar los 200 caracteres.';
     }
 
     if (Object.keys(localErrors).length > 0) {
@@ -160,7 +177,7 @@ function setupFeedbackForm() {
       const response = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rating, comment })
+        body: JSON.stringify({ rating, comment, nextWorkshopTopic })
       });
       const payload = await response.json();
 
@@ -175,7 +192,8 @@ function setupFeedbackForm() {
       }
 
       feedbackForm.reset();
-      updateCounter();
+      updateCommentCounter();
+      updateNextTopicCounter();
       setStatusMessage(
         statusElement,
         'success',

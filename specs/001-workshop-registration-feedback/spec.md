@@ -58,34 +58,39 @@ registro persiste sin opciones de edición ni eliminación.
 
 Un participante del taller accede sin autenticación a la sección de calificación para
 valorar el taller con una puntuación entera del 1 al 5 y, opcionalmente, añadir un
-comentario breve. El envío se registra de manera estrictamente anónima, sin asociarse
+comentario breve y responder en texto libre a la pregunta "¿qué tema te gustaría en el
+próximo taller?". El envío se registra de manera estrictamente anónima, sin asociarse
 con ningún asistente registrado ni permitir ediciones o borrados posteriores.
 
-**Why this priority**: Permite recoger la percepción real de calidad del taller con
-privacidad garantizada, aportando valor independiente incluso si un participante no se
-registró previamente en la aplicación.
+**Why this priority**: Permite recoger la percepción real de calidad del taller y
+sugerencias de próximos temas con privacidad garantizada, aportando valor independiente
+incluso si un participante no se registró previamente en la aplicación.
 
 **Independent Test**: Se puede probar de forma independiente accediendo directamente a
 la sección de feedback, seleccionando una calificación entre 1 y 5 (con o sin
-comentario), enviando la valoración y comprobando que se confirma el envío sin pedir
-identificación ni almacenar referencia alguna al asistente.
+comentario y con o sin respuesta a "¿qué tema te gustaría en el próximo taller?"),
+enviando la valoración y comprobando que se confirma el envío sin pedir identificación
+ni almacenar referencia alguna al asistente.
 
 **Acceptance Scenarios**:
 
 1. **Given** un participante sin sesión iniciada en la vista de feedback, **When**
-   selecciona una calificación entera entre 1 y 5 sin escribir comentario y envía el
-   formulario, **Then** el sistema guarda la calificación de forma anónima y muestra una
-   confirmación.
+   selecciona una calificación entera entre 1 y 5 sin escribir comentario ni sugerir
+   tema para el próximo taller y envía el formulario, **Then** el sistema guarda la
+   calificación de forma anónima y muestra una confirmación.
 2. **Given** un participante en la vista de feedback, **When** selecciona una
-   calificación entre 1 y 5 e ingresa un comentario breve dentro del límite permitido,
-   **Then** el sistema guarda tanto la calificación como el comentario sin vincularlos a
-   ningún nombre, correo ni registro de asistente.
+   calificación entre 1 y 5 e ingresa opcionalmente un comentario breve y/o una
+   respuesta de texto libre a "¿qué tema te gustaría en el próximo taller?" dentro de los
+   límites permitidos, **Then** el sistema guarda la calificación junto con los campos
+   opcionales completados sin vincularlos a ningún nombre, correo ni registro de
+   asistente.
 3. **Given** un participante en la vista de feedback, **When** intenta enviar sin
    seleccionar calificación o con un valor fuera del rango entero 1 a 5, **Then** el
    sistema rechaza el envío e informa que la puntuación debe estar entre 1 y 5.
-4. **Given** un participante en la vista de feedback, **When** ingresa un comentario que
-   supera el límite máximo de caracteres permitido, **Then** el sistema rechaza el envío
-   o impide superar el límite mostrando una indicación clara al usuario.
+4. **Given** un participante en la vista de feedback, **When** ingresa un comentario o
+   una respuesta al tema del próximo taller que supera el límite máximo de caracteres
+   permitido, **Then** el sistema rechaza el envío o impide superar el límite mostrando
+   una indicación clara al usuario.
 
 ---
 
@@ -123,9 +128,10 @@ anteriores permanecen intactos tras cada nueva operación.
   clic)? La interfaz deshabilita temporalmente el botón durante el envío para evitar
   duplicados accidentales en una misma acción; si vuelve a completar y enviar después,
   se registra una nueva entrada.
-- ¿Qué ocurre si el comentario o el nombre contiene comas, comillas, saltos de línea o
-  caracteres especiales? El sistema conserva el texto enviado de forma íntegra y segura
-  sin corromper registros adyacentes ni interpretar fórmulas o código.
+- ¿Qué ocurre si el comentario, el tema sugerido para el próximo taller o el nombre
+  contiene comas, comillas, saltos de línea o caracteres especiales? El sistema conserva el
+  texto enviado de forma íntegra y segura sin corromper registros adyacentes ni
+  interpretar fórmulas o código.
 - ¿Qué ocurre si varios asistentes envían registros o feedback de forma simultánea?
   Todos los envíos válidos se conservan completos y ordenados sin pérdida ni mezcla de
   información entre entradas concurrentes.
@@ -156,7 +162,8 @@ anteriores permanecen intactos tras cada nueva operación.
   caracteres.
 - **FR-007**: El sistema DEBE garantizar que cada envío de feedback sea estrictamente
   anónimo, sin solicitar, capturar ni asociar datos del asistente (nombre, correo, rol o
-  identificador de registro previo) con la calificación o comentario.
+  identificador de registro previo) con la calificación, el comentario ni el tema
+  sugerido para el próximo taller.
 - **FR-008**: El sistema DEBE conservar cada registro de asistente y cada envío de
   feedback mediante adición continua e inmutable, garantizando que los envíos nuevos
   nunca sobrescriban, modifiquen ni eliminen registros anteriores.
@@ -176,6 +183,10 @@ anteriores permanecen intactos tras cada nueva operación.
 - **FR-014**: El sistema DEBE limitarse a los flujos de envío de registro y feedback con
   confirmación inmediata, sin exponer vistas de listado, consulta, exportación ni
   resúmenes de registros o calificaciones en la interfaz de usuario.
+- **FR-015**: El sistema DEBE ofrecer en el formulario de feedback anónimo un campo
+  opcional de texto libre para responder a la pregunta "¿qué tema te gustaría en el
+  próximo taller?", aceptando envíos sin respuesta o con un texto de hasta 200
+  caracteres.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -185,8 +196,8 @@ anteriores permanecen intactos tras cada nueva operación.
   vacío). No admite edición ni borrado.
 - **Feedback del Taller (WorkshopFeedback)**: Representa una valoración anónima del
   taller. Atributos clave: marca temporal de envío, tipo de entrada, calificación entera
-  entre 1 y 5 y comentario breve opcional. No contiene vínculo ni referencia hacia ningún
-  Registro de Asistente.
+  entre 1 y 5, comentario breve opcional y tema sugerido opcional para el próximo taller.
+  No contiene vínculo ni referencia hacia ningún Registro de Asistente.
 
 ## Success Criteria *(mandatory)*
 
@@ -195,21 +206,22 @@ anteriores permanecen intactos tras cada nueva operación.
 - **SC-001**: El 100% de los asistentes puede completar su registro al taller con solo su
   nombre en menos de 30 segundos, sin pasar por pasos de autenticación.
 - **SC-002**: El 100% de los participantes puede enviar una calificación entre 1 y 5 (con
-  o sin comentario opcional) en menos de 30 segundos y sin ingresar datos personales.
+  o sin comentario ni tema sugerido opcionales) en menos de 30 segundos y sin ingresar
+  datos personales.
 - **SC-003**: El 100% de los envíos válidos consecutivos o concurrentes queda preservado
   íntegramente sin sobrescribir ni alterar ningún registro previo (0% de pérdida o
   sobrescritura de datos).
 - **SC-004**: El 100% de las entradas de feedback almacenadas carece de cualquier dato
   identificativo o relación con registros de asistentes.
 - **SC-005**: El 100% de los intentos con datos inválidos (nombre vacío, correo
-  malformado, calificación fuera de 1-5 o comentario mayor al límite) recibe un mensaje
-  de validación claro antes de persistirse.
+  malformado, calificación fuera de 1-5, comentario mayor al límite o tema sugerido mayor
+  al límite) recibe un mensaje de validación claro antes de persistirse.
 
 ## Assumptions
 
 - Los límites de longitud razonables por defecto son: nombre entre 1 y 120 caracteres,
-  correo electrónico hasta 254 caracteres y comentario breve opcional hasta 500
-  caracteres.
+  correo electrónico hasta 254 caracteres, comentario breve opcional hasta 500
+  caracteres y tema sugerido opcional para el próximo taller hasta 200 caracteres.
 - Tanto los registros de asistencia como el feedback anónimo se distinguen por su tipo
   de entrada y marca temporal dentro del almacenamiento único inmutable, manteniendo
   desvinculados los registros de asistentes y las calificaciones.

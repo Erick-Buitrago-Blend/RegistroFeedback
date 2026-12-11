@@ -99,7 +99,8 @@
         <section id="feedbackSection" class="card" aria-labelledby="feedbackTitle">
           <h2 id="feedbackTitle">Feedback del Taller</h2>
           <p class="cardIntro">
-            Evalúa tu experiencia con una calificación del 1 al 5 y un comentario opcional.
+            Evalúa tu experiencia con una calificación del 1 al 5, un comentario opcional y
+            el tema que te gustaría para el próximo taller.
           </p>
           <p class="anonymityNotice">
             Tu feedback es 100% anónimo y no se asocia con tu registro de asistente.
@@ -148,6 +149,24 @@
                 <span id="commentCounter">0 / 500</span>
               </div>
               <p class="fieldError" id="commentError" role="alert"></p>
+            </div>
+
+            <div class="formField">
+              <label for="nextWorkshopTopic">
+                ¿Qué tema te gustaría en el próximo taller? (opcional)
+              </label>
+              <input
+                id="nextWorkshopTopic"
+                name="nextWorkshopTopic"
+                type="text"
+                maxlength="200"
+                placeholder="Ej. Arquitectura limpia o testing con Node.js"
+              />
+              <div class="fieldMeta">
+                <span>Máximo 200 caracteres</span>
+                <span id="nextWorkshopTopicCounter">0 / 200</span>
+              </div>
+              <p class="fieldError" id="nextWorkshopTopicError" role="alert"></p>
             </div>
 
             <button type="submit" id="feedbackSubmitButton" class="submitButton">

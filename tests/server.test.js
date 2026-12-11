@@ -51,8 +51,8 @@ test('POST /api/registrations persists valid rows append-only and returns 201 ca
   const csvContent = await fs.readFile(ctx.dataFilePath, 'utf8');
   const lines = csvContent.trimEnd().split('\n');
   assert.equal(lines.length, 3);
-  assert.match(lines[1], /,registration,Elena Torres,,,,/);
-  assert.match(lines[2], /,registration,Diego Mora,diego@example.com,Ponente,,/);
+  assert.match(lines[1], /,registration,Elena Torres,,,,,$/);
+  assert.match(lines[2], /,registration,Diego Mora,diego@example.com,Ponente,,,$/);
 });
 
 test('POST /api/registrations returns 400 with camelCase fieldErrors on invalid input', async (t) => {
@@ -87,6 +87,7 @@ test('POST /api/feedback saves anonymous row without attendee identity fields an
     body: JSON.stringify({
       rating: 4,
       comment: 'Muy buen ritmo y ejemplos claros.',
+      nextWorkshopTopic: 'Testing automatizado con Node.js',
       attendeeName: 'No debe guardarse',
       attendeeEmail: 'no@example.com',
       attendeeRole: 'Asistente'
@@ -102,12 +103,15 @@ test('POST /api/feedback saves anonymous row without attendee identity fields an
   const csvContent = await fs.readFile(ctx.dataFilePath, 'utf8');
   const lines = csvContent.trimEnd().split('\n');
   assert.equal(lines.length, 2);
-  assert.match(lines[1], /,feedback,,,,4,Muy buen ritmo y ejemplos claros\.$/);
+  assert.match(
+    lines[1],
+    /,feedback,,,,4,Muy buen ritmo y ejemplos claros\.,Testing automatizado con Node\.js$/
+  );
   assert.equal(csvContent.includes('No debe guardarse'), false);
   assert.equal(csvContent.includes('no@example.com'), false);
 });
 
-test('POST /api/feedback returns 400 with camelCase fieldErrors for invalid rating or comment', async (t) => {
+test('POST /api/feedback returns 400 with camelCase fieldErrors for invalid rating, comment, or nextWorkshopTopic', async (t) => {
   const ctx = await startTestServer();
   t.after(ctx.close);
 
@@ -116,7 +120,8 @@ test('POST /api/feedback returns 400 with camelCase fieldErrors for invalid rati
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       rating: 6,
-      comment: 'z'.repeat(501)
+      comment: 'z'.repeat(501),
+      nextWorkshopTopic: 't'.repeat(201)
     })
   });
 
@@ -125,6 +130,7 @@ test('POST /api/feedback returns 400 with camelCase fieldErrors for invalid rati
   assert.equal(body.status, 'error');
   assert.ok(body.fieldErrors.rating);
   assert.ok(body.fieldErrors.comment);
+  assert.ok(body.fieldErrors.nextWorkshopTopic);
 });
 
 test('GET / serves open-access HTML with both forms and without login or listing controls', async (t) => {
@@ -136,6 +142,7 @@ test('GET / serves open-access HTML with both forms and without login or listing
   const html = await response.text();
   assert.ok(html.includes('id="registrationForm"'));
   assert.ok(html.includes('id="feedbackForm"'));
+  assert.ok(html.includes('name="nextWorkshopTopic"'));
   assert.equal(html.includes('type="password"'), false);
 });
 
@@ -184,7 +191,8 @@ test('Mixed concurrent POST /api/registrations and POST /api/feedback preserve a
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           rating: (index % 5) + 1,
-          comment: `Comentario ${index}`
+          comment: `Comentario ${index}`,
+          nextWorkshopTopic: index % 2 === 0 ? `Tema ${index}` : ''
         })
       })
     );
